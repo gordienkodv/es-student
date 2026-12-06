@@ -4,49 +4,55 @@
 устройство: 2e8a:000a
 серийный номер: E66118C4E35B702B
 порт: COM3
-начало: 2026-12-06T15:48:08
+начало: 2026-12-06T21:34:06
    0.000 --> 
-   0.562 --> help
-   0.563 <-- help
-   0.563 <-- help             list of commands
-   0.563 <-- info             device passport
-   0.563 <-- uptime           time since reset
-   0.563 <-- profiling        get profiling info
-   0.564 <-- profiling_reset  reset profiling info
-   0.564 <-- led_enable       enable led
-   0.564 <-- led_disable      disable led
-   0.624 <-- led_blink        blink led
-   0.624 <-- led_period       set led blink period
-   0.624 <-- button           button state
-   0.624 <-- pi_start         start pi calculation
-   0.624 <-- pi               get pi value
-   0.624 <-- edge             rise and fall of the RC line: edge pp|od
-   1.565 --> info
-   1.627 <-- info
-   1.627 <-- name: es-uart
-   1.627 <-- version: 1.0.0
-   1.627 <-- project: 331-uart
-   1.627 <-- repo: https://github.com/dordienkodv/es-student
-   1.627 <-- board: pico
-   1.628 <-- serial: E66118C4E35B702B
-   1.628 <-- chip: manufacturer 0x927, part 0x0002, revision 2
-   1.628 <-- pico-sdk: 2.3.0
-   2.568 --> edge pp
-   2.630 <-- edge pp
-   2.630 <-- edge pp: rise 4.6 ms, fall 4.4 ms
-   5.569 --> edge od
-   5.631 <-- edge od
-   6.131 <-- edge od: rise 180.4 ms, fall 4.4 ms
-  10.586 --> edge pp
-  10.649 <-- edge pp
-  10.649 <-- edge pp: rise 4.6 ms, fall 4.4 ms
-  13.597 --> edge od
-  13.661 <-- edge od
-  14.164 <-- edge od: rise 180.5 ms, fall 4.4 ms
-  18.624 --> edge xx
-  18.687 <-- edge xx
-  18.687 <-- error: usage edge pp|od
-  19.187 --> edge
-  19.250 <-- edge
-  19.250 <-- error: usage edge pp|od
-итог: отправлено кадров 9, принято строк 35
+   0.503 --> help
+   0.504 <-- help
+   0.504 <-- help             list of commands
+   0.504 <-- info             device passport
+   0.504 <-- uptime           time since reset
+   0.504 <-- profiling        get profiling info
+   0.504 <-- profiling_reset  reset profiling info
+   0.504 <-- led_enable       enable led
+   0.504 <-- led_disable      disable led
+   0.505 <-- led_blink        blink led
+   0.505 <-- led_period       set led blink period
+   0.505 <-- button           button state
+   0.505 <-- pi_start         start pi calculation
+   0.505 <-- pi               get pi value
+   0.505 <-- edge             rise and fall of the RC line: edge pp|od
+   0.505 <-- loop             UART0 loopback: loop internal|pins
+   0.505 <-- echo             text through UART0 and back: echo <text>
+   0.505 <-- link             text from UART0 to UART1 and back: link <text>
+   0.506 <-- baud_shift       shift UART1 baud rate: baud_shift <percent>
+   0.506 <-- text             32 characters from UART1 to UART0
+   0.565 <-- parity           parity of UART0 and UART1: parity <rx> <tx>
+   1.511 --> info
+   1.573 <-- info
+   1.574 <-- name: es-uart
+   1.574 <-- version: 1.0.0
+   1.574 <-- project: 331-uart
+   1.574 <-- repo: https://github.com/dordienkodv/es-student
+   1.574 <-- board: pico
+   1.574 <-- serial: E66118C4E35B702B
+   1.574 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   1.574 <-- pico-sdk: 2.3.0
+   2.520 --> edge pp
+   2.582 <-- edge pp
+   2.582 <-- edge pp: rise 4.6 ms, fall 4.4 ms
+   5.539 --> edge od
+   5.603 <-- edge od
+   6.108 <-- edge od: rise 178.6 ms, fall 4.4 ms
+  10.560 --> edge pp
+  10.622 <-- edge pp
+  10.622 <-- edge pp: rise 4.6 ms, fall 4.4 ms
+  13.575 --> edge od
+  13.637 <-- edge od
+  14.142 <-- edge od: rise 178.7 ms, fall 4.4 ms
+  18.576 --> edge xx
+  18.638 <-- edge xx
+  18.638 <-- error: usage edge pp|od
+  19.138 --> edge
+  19.200 <-- edge
+  19.200 <-- error: usage edge pp|od
+итог: отправлено кадров 9, принято строк 41

@@ -63,8 +63,18 @@ void uart_task_handle(void)
         if (systime_us() - quiet_start_us >= QUIET_US)
         {
             uint8_t rx_data[UART_TASK_MAX];
-            size_t size = platform_uart_read(rx_uart, rx_data, sizeof(rx_data));
-            uint32_t errors = platform_uart_errors(rx_uart);
+            size_t size = 0;
+            uint32_t errors = 0;
+
+            while (size < sizeof(rx_data))
+            {
+                uint32_t e = platform_uart_errors(rx_uart);   // RSR для вершины FIFO
+                uint8_t byte;
+                if (platform_uart_read(rx_uart, &byte, 1) == 0)
+                    break;
+                errors |= e;
+                rx_data[size++] = byte;
+            }
 
             state = UART_STATE_IDLE;
             callback(rx_data, size, errors);

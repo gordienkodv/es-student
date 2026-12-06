@@ -266,7 +266,7 @@ static void print_bytes(const uint8_t *data, size_t size)
         text[i] = (isprint(data[i]) != 0) ? (char)data[i] : '.';
     text[i] = '\0';
 
-    printf(text);
+    printf("%s", text);
 }
 
 static void print_errors(uint32_t errors)
@@ -290,7 +290,7 @@ static void print_errors(uint32_t errors)
     if ((errors & PLATFORM_UART_OE) != 0)
         snprintf(text + n, sizeof(text) - n, " OE");
 
-    printf(text);
+    printf("%s", text);
 }
 
 static void cmd_loop(const command_t *command)
@@ -414,7 +414,7 @@ static void cmd_baud_shift(const command_t *command)
         printf("error: usage baud_shift <percent>\n");
         return;
     }
-    
+
     if((value < -50) || (value > 50))
     {
         printf("error: percent must be -50..50\n");
@@ -454,14 +454,14 @@ static void cmd_parity(const command_t *command)
     platform_parity_t parity0 = PLATFORM_PARITY_NONE;
     platform_parity_t parity1 = PLATFORM_PARITY_NONE;
 
-    if(strcmp(command->argv[0], "even") != 0)
+    if(strcmp(command->argv[0], "even") == 0)
         parity0 = PLATFORM_PARITY_EVEN;
-    if(strcmp(command->argv[0], "odd") != 0)
+    if(strcmp(command->argv[0], "odd") == 0)
         parity0 = PLATFORM_PARITY_ODD;
 
-    if(strcmp(command->argv[1], "even") != 0)
+    if(strcmp(command->argv[1], "even") == 0)
         parity1 = PLATFORM_PARITY_EVEN;
-    if(strcmp(command->argv[1], "odd") != 0)
+    if(strcmp(command->argv[1], "odd") == 0)
         parity1 = PLATFORM_PARITY_ODD;
 
     platform_uart_parity_set(PLATFORM_UART0, parity0);
