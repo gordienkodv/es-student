@@ -553,6 +553,7 @@ static void print_scope(const uint16_t *samples, uint32_t count, uint32_t time_u
     for (size_t i = 0; i < scope_rx_size; i++)
         putchar(scope_rx_data[i]);
 
+    printf(" ");
     print_errors(scope_rx_errors);
     printf("\n");
 
