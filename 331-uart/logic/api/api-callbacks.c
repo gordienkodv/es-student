@@ -21,6 +21,7 @@
 #include "firmware.h"
 
 #define MAX_ECHO_SYMBOLS 32
+#define BLOCK_SIZE 64
 
 static device_info_t device_info;
 static profiling_result_t profiling_result[TIMERS_NUMBER];
@@ -43,6 +44,7 @@ static void cmd_link(const command_t *command);
 static void cmd_baud_shift(const command_t *command);
 static void cmd_text(const command_t *command);
 static void cmd_parity(const command_t *command);
+static void cmd_block(const command_t *command);
 
 const api_command_t commands[] = {
     { "info", "device passport", cmd_info },
@@ -63,6 +65,7 @@ const api_command_t commands[] = {
     { "baud_shift", "shift UART1 baud rate: baud_shift <percent>", cmd_baud_shift },
     { "text", "32 characters from UART1 to UART0", cmd_text },
     { "parity", "parity of UART0 and UART1: parity <rx> <tx>", cmd_parity },
+    { "block", "64 bytes from UART1 to UART0: block irq|poll", cmd_block },
 };
 
 const uint32_t command_count = sizeof(commands) / sizeof(commands[0]);
@@ -470,3 +473,46 @@ static void cmd_parity(const command_t *command)
     printf("parity: uart0 %s, uart1 %s\n", command->argv[0], command->argv[1]);
 }
 
+static uint8_t block_data[BLOCK_SIZE];
+static const char* block_mode;
+
+static void print_block(const uint8_t *data, size_t size, uint32_t errors)
+{
+    platform_uart_rx_irq_set(false);
+    printf("block %s: %u/%u ", block_mode, (unsigned)size, (unsigned)BLOCK_SIZE);
+
+    if((memcmp(data, block_data, size) == 0))
+        printf("match, ");
+    else
+        printf("mismatch, ");
+
+    print_errors(errors);
+    printf("\n");
+}
+
+
+static void cmd_block(const command_t *command)
+{
+    if((command->argc != 1) || ((strcmp(command->argv[0], "irq") != 0 && strcmp(command->argv[0], "poll") != 0)))
+    {
+        printf("error: usage block irq|poll\n");
+        return;
+    }
+
+    block_mode = (char *)(command->argv[0]);
+
+    if(strcmp(command->argv[0], "irq") == 0)
+        platform_uart_rx_irq_set(true);
+    else
+        platform_uart_rx_irq_set(false);
+
+    for (uint8_t i = 0; i < BLOCK_SIZE; i++)
+        block_data[i] = i;
+
+    if(!uart_task_start(PLATFORM_UART1, PLATFORM_UART0, (const uint8_t *)(block_data), BLOCK_SIZE, print_block))
+    {
+        platform_uart_rx_irq_set(false);
+        printf("error: uart is busy\n");
+        return;
+    }
+}
