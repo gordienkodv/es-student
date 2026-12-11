@@ -1,0 +1,176 @@
+#include "api/api-commands.h"
+#include "bme280-driver.h"
+#include "platform/platform.h"
+#include <errno.h>
+#include <stdio.h>
+#include <stdlib.h> 
+#include <string.h>
+
+static platform_bme_bus_t bus = {.address = 0x76};
+static bme280_t sensor = {
+    .interface = &bus,
+    .read = platform_bme_read,
+    .log = platform_bme_log,
+};
+
+static int hex_digit(char c)
+{
+    if (c >= '0' && c <= '9')
+    {
+        return c - '0';
+    }
+    if (c >= 'A' && c <= 'F')
+    {
+        return c - 'A' + 10;
+    }
+    return -1;
+}
+
+static bool read_byte(const char *text, uint8_t *byte)
+{
+    if (strlen(text) != 4 || text[0] != '0' || text[1] != 'x')
+    {
+        return false;
+    }
+
+    int high = hex_digit(text[2]);
+    int low = hex_digit(text[3]);
+    if (high < 0 || low < 0)
+    {
+        return false;
+    }
+
+    *byte = (uint8_t)(high * 16 + low);
+    return true;
+}
+
+static bool read_decimal(const char *text, uint32_t max, uint32_t *value)
+{
+    if (*text == '+' || *text == '-')
+        return false;
+
+    char *end;
+    errno = 0;
+    unsigned long result = strtoul(text, &end, 10);
+    if (end == text || *end != '\0' || errno == ERANGE || result > max)
+        return false;
+
+    *value = (uint32_t)result;
+    return true;
+}
+
+static const char *status_name(bme280_status_t status)
+{
+    static const char *const names[] = {
+        [BME280_OK] = "BME280_OK",
+        [BME280_BAD_ARGUMENT] = "BME280_BAD_ARGUMENT",
+        [BME280_IO_ERROR] = "BME280_IO_ERROR",
+        [BME280_WRONG_DEVICE] = "BME280_WRONG_DEVICE",
+        [BME280_TIMEOUT] = "BME280_TIMEOUT",
+        [BME280_UNIMPLEMENTED] = "BME280_UNIMPLEMENTED",
+        [BME280_NOT_INITIALIZED] = "BME280_NOT_INITIALIZED",
+    };
+    return names[status];
+}
+
+static void bme_init(const command_t *command)
+{
+    // если аргументов больше одного или адрес неверный, напечатать BME280_BAD_ARGUMENT
+    if (command->argc > 1)
+    {
+        puts(status_name(BME280_BAD_ARGUMENT));
+        return;
+    }
+
+    bus.address = 0x76;
+
+    if (command->argc != 0)
+    {
+        uint8_t i2c_address;
+        if (!read_byte(command->argv[0], &i2c_address))
+        {
+            puts(status_name(BME280_BAD_ARGUMENT));
+            return;
+        }
+
+        if (i2c_address != 0x76 && i2c_address != 0x77)
+        {
+            puts(status_name(BME280_BAD_ARGUMENT));
+            return;
+        }
+
+        // сохранить адрес в bus.address
+        bus.address = i2c_address;
+    }
+
+    // вызвать bme280_init() и напечатать имя статуса
+    bme280_status_t status = bme280_init(&sensor);
+
+    puts(status_name(status));
+}
+
+static void bme_id(const command_t *command)
+{
+    // без аргументов напечатать статус bme280_check_id(), иначе BME280_BAD_ARGUMENT
+    if (command->argc != 0)
+    {
+        puts(status_name(BME280_BAD_ARGUMENT));
+        return;
+    }
+
+    bme280_status_t status = bme280_check_id(&sensor);
+
+    puts(status_name(status));
+}
+
+static void read_regs(const command_t *command)
+{
+    if (command->argc != 2)
+    {
+        puts(status_name(BME280_BAD_ARGUMENT));
+        return;
+    }
+
+    // разобрать регистр через read_byte() и число байтов через read_decimal()
+    uint8_t reg = 0;
+    uint32_t len = 0;
+
+    bool reg_status = read_byte(command->argv[0], &reg);
+    bool len_status = read_decimal(command->argv[1], 256, &len);
+
+    if (!reg_status || !len_status)
+    {
+        puts(status_name(BME280_BAD_ARGUMENT));
+        return;
+    }
+
+    // с пределом 256 - reg, нулевое число байтов не принимать
+    if (len == 0 || len > 256)
+    {
+        puts(status_name(BME280_BAD_ARGUMENT));
+        return;
+    }
+
+    uint8_t bytes[256];
+
+    // вызвать bme280_read_reg() и напечатать имя статуса без перевода строки
+    bme280_status_t status = bme280_read_reg(&sensor, reg, bytes, len);
+    printf(status_name(status));
+
+    // при BME280_OK напечатать каждый байт через " 0x%02X"
+    if (status == BME280_OK)
+    {
+        for (int i = 0; i < len; i++)
+        {
+            printf(" 0x%02X", bytes[i]);
+        }
+    }
+    puts("");
+}
+
+const api_command_t api_commands[] = {
+    {"bme_init", "[address]", bme_init},
+    {"bme_id", "check chip ID", bme_id},
+    {"read_regs", "<register> <count>", read_regs},
+};
+const uint32_t api_command_count = sizeof(api_commands) / sizeof(api_commands[0]);
