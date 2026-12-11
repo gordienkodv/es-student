@@ -79,14 +79,20 @@ bme280_status_t bme280_init(bme280_t *sensor)
 
     // при ошибке проверки ID сразу вернуть её статус
     bme280_status_t status = check_id(sensor);
-    // при BME280_IO_ERROR и заданной log вывести «Не удалось прочитать регистр ID»
-    // установить _init только при BME280_OK
-    if (status == BME280_IO_ERROR && sensor->log != NULL)
-        sensor->log(sensor->interface, "Не удалось прочитать регистр ID");
 
     // при успешной проверке ID продолжить с обоими признаками сброшенными
     sensor->_init = false;
     sensor->ready = false;
+
+    // при BME280_IO_ERROR и заданной log вывести «Не удалось прочитать регистр ID»
+    // установить _init только при BME280_OK
+    if (status != BME280_OK)
+    {
+        if (status == BME280_IO_ERROR && sensor->log != NULL)
+            sensor->log(sensor->interface, "Не удалось прочитать регистр ID");
+        return status;
+    }
+
 
     // записать SOFT_RESET в REG_RESET через write_byte()
     // дождаться готовности через wait_ready(sensor, true), при ошибке вернуть её статус
