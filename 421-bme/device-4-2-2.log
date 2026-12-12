@@ -3,7 +3,7 @@
 устройство: 2e8a:000a
 серийный номер: 5303284738D1669C
 порт: COM4
-начало: 2026-12-12T21:23:32
+начало: 2026-12-12T22:05:07
    0.000 --> bme_init 0x76
    0.001 <-- bme_init 0x76
    0.012 <-- BME280_OK
@@ -11,26 +11,23 @@
    0.013 <-- write_reg 0xE0 0xB6
    0.014 <-- BME280_OK
    0.014 --> read_regs 0xF3 1
-   0.014 <-- read_regs 0xF3 1
-   0.015 <-- BME280_OK 0x01
-   0.015 --> read_regs 0xF3 1
-   0.016 <-- read_regs 0xF3 1
-   0.016 <-- BME280_OK 0x00
-   0.017 --> write_reg 0xF2 0x01
-   0.017 <-- write_reg 0xF2 0x01
-   0.018 <-- BME280_OK
-   0.018 --> write_reg 0xF4 0x25
+   0.015 <-- read_regs 0xF3 1
+   0.015 <-- BME280_OK 0x00
+   0.015 --> write_reg 0xF2 0x01
+   0.016 <-- write_reg 0xF2 0x01
+   0.017 <-- BME280_OK
+   0.017 --> write_reg 0xF4 0x25
    0.018 <-- write_reg 0xF4 0x25
-   0.019 <-- BME280_OK
-   0.039 --> read_regs 0xF4 1
-   0.040 <-- read_regs 0xF4 1
+   0.018 <-- BME280_OK
+   0.038 --> read_regs 0xF4 1
+   0.039 <-- read_regs 0xF4 1
    0.040 <-- BME280_OK 0x24
-   0.041 --> read_regs 0xF7 8
+   0.040 --> read_regs 0xF7 8
    0.041 <-- read_regs 0xF7 8
-   0.043 <-- BME280_OK 0x5B 0xAA 0x00 0x7F 0x8F 0x00 0x64 0x0A
-   0.043 --> read_regs 0xF7 8
+   0.042 <-- BME280_OK 0x5B 0xA7 0x00 0x7F 0x84 0x00 0x63 0x32
+   0.042 --> read_regs 0xF7 8
    0.043 <-- read_regs 0xF7 8
-   0.045 <-- BME280_OK 0x5B 0xAA 0x00 0x7F 0x8F 0x00 0x64 0x0A
+   0.045 <-- BME280_OK 0x5B 0xA7 0x00 0x7F 0x84 0x00 0x63 0x32
    0.045 --> bme_raw
    0.046 <-- bme_raw
    0.046 <-- BME280_BAD_ARGUMENT
@@ -38,6 +35,6 @@
    0.047 <-- bme_init 0x76
    0.057 <-- BME280_OK
    0.057 --> bme_raw
-   0.057 <-- bme_raw
-   0.068 <-- BME280_OK 522480 375456 25620
+   0.058 <-- bme_raw
+   0.068 <-- BME280_OK 522272 375440 25392
    0.068 Проверка 4.2.2 пройдена

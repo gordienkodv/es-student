@@ -6,6 +6,7 @@
 #include <stdlib.h> 
 #include <string.h>
 #include <inttypes.h>
+#include "logic.h"
 
 static platform_bme_bus_t bus = {.address = 0x76};
 static bme280_t sensor = {
@@ -76,6 +77,8 @@ static const char *status_name(bme280_status_t status)
     return names[status];
 }
 
+static bool telemetry_needs_init = true;
+
 static void bme_init(const command_t *command)
 {
     // если аргументов больше одного или адрес неверный, напечатать BME280_BAD_ARGUMENT
@@ -108,6 +111,8 @@ static void bme_init(const command_t *command)
 
     // вызвать bme280_init() и напечатать имя статуса
     bme280_status_t status = bme280_init(&sensor);
+
+    telemetry_needs_init = status != BME280_OK;
 
     puts(status_name(status));
 }
@@ -251,6 +256,54 @@ static void measure(const command_t *command)
     print_sample(bme280_measure(&sensor, &sample), &sample);
 }
 
+//static bool telemetry_needs_init = true;
+static uint32_t period_ms;
+static uint64_t next_poll_us;
+
+static void bme_tm(const command_t *command)
+{
+    uint32_t requested;
+    // разобрать один аргумент через read_decimal() с пределом UINT32_MAX
+    bool status = read_decimal(command->argv[0], UINT32_MAX, &requested);
+
+    // при ошибке напечатать BME280_BAD_ARGUMENT и оставить прежний период
+    if(!status)
+    {
+        puts(status_name(BME280_BAD_ARGUMENT));
+        return;
+    }
+
+    period_ms = requested;
+    next_poll_us = platform_time_us(NULL) + (uint64_t)period_ms * 1000;
+    puts("BME280_OK");
+}
+
+void logic_handle(void)
+{
+    // при нулевом периоде вернуться
+    if(period_ms == 0)
+        return;
+
+    uint64_t now = platform_time_us(NULL);
+    // если срок next_poll_us не наступил, вернуться
+    if (now < next_poll_us)
+        return;
+
+    next_poll_us = now + (uint64_t)period_ms * 1000;
+    // опросить датчик, как в шаге 3
+    bme280_status_t status = BME280_OK;
+    if (telemetry_needs_init)
+        status = bme280_init(&sensor);
+
+    bme280_sample_t sample;
+    if (status == BME280_OK)
+        status = bme280_measure(&sensor, &sample);
+
+    telemetry_needs_init = status != BME280_OK;
+    printf("TM ");
+    print_sample(status, &sample);
+}
+
 const api_command_t api_commands[] = {
     {"bme_init", "[address]", bme_init},
     {"bme_id", "check chip ID", bme_id},
@@ -258,5 +311,6 @@ const api_command_t api_commands[] = {
     {"write_reg", "<register> <value>", write_reg},
     {"bme_raw", "raw T, P and H", bme_raw},
     {"measure", "T, P and H", measure},
+    {"bme_tm", "<period_ms>", bme_tm},
 };
 const uint32_t api_command_count = sizeof(api_commands) / sizeof(api_commands[0]);

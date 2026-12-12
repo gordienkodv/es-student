@@ -3,33 +3,33 @@
 устройство: 2e8a:000a
 серийный номер: 5303284738D1669C
 порт: COM4
-начало: 2026-12-12T21:23:23
+начало: 2026-12-12T22:04:54
    0.000 --> bme_id
    0.001 <-- bme_id
    0.001 <-- BME280_NOT_INITIALIZED
    0.001 --> read_regs 0xD0 1
-   0.002 <-- read_regs 0xD0 1
+   0.003 <-- read_regs 0xD0 1
    0.003 <-- BME280_NOT_INITIALIZED
    0.003 --> bme_init 0x76
-   0.003 <-- bme_init 0x76
-   0.014 <-- BME280_OK
-   0.014 --> bme_id
-   0.014 <-- bme_id
+   0.004 <-- bme_init 0x76
    0.015 <-- BME280_OK
-   0.015 --> read_regs 0xD0 1
-   0.016 <-- read_regs 0xD0 1
+   0.015 --> bme_id
+   0.015 <-- bme_id
+   0.016 <-- BME280_OK
+   0.016 --> read_regs 0xD0 1
+   0.017 <-- read_regs 0xD0 1
    0.017 <-- BME280_OK 0x60
-   0.017 --> bme_init 0x77
-   0.017 <-- bme_init 0x77
-   0.018 <-- Не удалось прочитать регистр ID
-   0.018 <-- BME280_IO_ERROR
-   0.018 --> read_regs 0xD0 1
-   0.019 <-- read_regs 0xD0 1
-   0.019 <-- BME280_NOT_INITIALIZED
-   0.019 --> bme_init 0x76
-   0.020 <-- bme_init 0x76
-   0.030 <-- BME280_OK
-   0.030 --> read_regs 0xD0 1
-   0.031 <-- read_regs 0xD0 1
-   0.032 <-- BME280_OK 0x60
-   0.032 Проверка 4.2.1 пройдена
+   0.018 --> bme_init 0x77
+   0.018 <-- bme_init 0x77
+   0.019 <-- Не удалось прочитать регистр ID
+   0.019 <-- BME280_IO_ERROR
+   0.019 --> read_regs 0xD0 1
+   0.020 <-- read_regs 0xD0 1
+   0.021 <-- BME280_NOT_INITIALIZED
+   0.021 --> bme_init 0x76
+   0.021 <-- bme_init 0x76
+   0.032 <-- BME280_OK
+   0.032 --> read_regs 0xD0 1
+   0.033 <-- read_regs 0xD0 1
+   0.033 <-- BME280_OK 0x60
+   0.033 Проверка 4.2.1 пройдена
