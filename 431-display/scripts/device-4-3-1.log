@@ -3,7 +3,7 @@
 устройство: 2e8a:000a
 серийный номер: 5303284738D1669C
 порт: COM4
-начало: 2026-12-13T11:35:00
+начало: 2026-12-13T13:34:12
    0.000 --> version
    0.001 <-- version
    0.001 <-- OK 431-display
@@ -16,19 +16,19 @@
    0.003 --> disp_test_bus 1
    0.004 <-- disp_test_bus 1
    0.004 <-- ERR_ARGS
-   0.004 --> disp_id
+   0.005 --> disp_id
    0.005 <-- disp_id
    0.005 <-- ERR_DISPLAY
    0.005 --> disp_id 1
-   0.005 <-- disp_id 1
+   0.006 <-- disp_id 1
    0.006 <-- ERR_ARGS
    0.006 --> disp_backlight 0
-   0.006 <-- disp_backlight 0
-   0.006 <-- OK
-   0.006 --> disp_backlight 1
-   0.007 <-- disp_backlight 1
+   0.007 <-- disp_backlight 0
    0.007 <-- OK
-   0.007 --> disp_backlight 2
-   0.008 <-- disp_backlight 2
-   0.008 <-- ERR_ARGS
+   0.007 --> disp_backlight 1
+   0.008 <-- disp_backlight 1
+   0.008 <-- OK
+   0.008 --> disp_backlight 2
+   0.009 <-- disp_backlight 2
+   0.009 <-- ERR_ARGS
 Проверка 4.3.1 прошла
