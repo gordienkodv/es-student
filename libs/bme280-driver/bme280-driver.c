@@ -184,7 +184,7 @@ bme280_status_t bme280_read_reg(bme280_t *sensor, uint8_t reg,
     if (sensor->read == NULL)
         return BME280_BAD_ARGUMENT;
 
-    if (sensor->read == NULL || buffer == NULL || length < 1 || length > 0x100 - reg)
+    if (sensor->read == NULL || buffer == NULL || length < 1 || length >(size_t)(0x100 - reg))
         return BME280_BAD_ARGUMENT;
 
     if (!sensor->read(sensor->interface, reg, buffer, length))
